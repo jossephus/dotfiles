@@ -28,7 +28,8 @@ in {
       terminal-use
       fx
       opencode2
-      opencode-browse
       pi
-    ]);
+    ])
+    # Only where the pinned llm-agents has it (the machine host pins an older one).
+    ++ pkgs.lib.optional (llmAgents ? opencode-browse) llmAgents.opencode-browse;
 }
